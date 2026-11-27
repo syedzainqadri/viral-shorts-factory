@@ -1,0 +1,41 @@
+{
+  "timezone": "Asia/Karachi",
+  "daily_generation_time_local": "09:00",
+  "review_window_local": "11:00 - 18:00",
+  "videos_per_channel_per_day": 3,
+  "target_regions": ["USA (EST/PST)", "UK (GMT/BST)", "Europe (CET)"],
+  "platforms": {
+    "youtube_shorts": {
+      "rationale": "1-3h initial test-pool velocity; index 1-2h ahead of US+UK/EU overlap peaks.",
+      "slots_local": ["20:30", "00:30", "04:30"],
+      "slots_est": ["10:30", "14:30", "18:30"],
+      "slots_gmt": ["15:30", "19:30", "23:30"]
+    },
+    "tiktok": {
+      "rationale": "60-min seed batch testing; schedule 1-2h ahead of UK/EU lunch, Golden Bridge, and US evening.",
+      "slots_local": ["18:00", "22:00", "05:00"],
+      "slots_est": ["08:00", "12:00", "19:00"],
+      "slots_gmt": ["13:00", "17:00", "00:00"]
+    },
+    "instagram_reels": {
+      "rationale": "30-minute indexing rule before peak; rewards fast early sends/shares.",
+      "slots_local": ["21:30", "23:00", "04:00"],
+      "slots_est": ["11:30", "13:00", "18:00"],
+      "slots_gmt": ["16:30", "18:00", "23:00"]
+    },
+    "snapchat_spotlight": {
+      "rationale": "Test-cohort completion velocity (15-30s); favors evening wind-down.",
+      "slots_local": ["23:30", "02:00", "05:30"],
+      "slots_est": ["13:30", "16:00", "19:30"],
+      "slots_gmt": ["18:30", "21:00", "00:30"]
+    }
+  },
+  "channels": [
+    {"id": "agent_1_ancient_eng", "niche": "Ancient Engineering & Lost History", "style": "paper-atlas", "voice": "bm_george"},
+    {"id": "agent_1_deep_space", "niche": "Deep Space & Science Mysteries", "style": "paper-atlas", "voice": "bm_george"},
+    {"id": "agent_4_ai_tech", "niche": "AI, Tech & How Machines Think", "style": "inside-out", "voice": "am_michael"},
+    {"id": "agent_4_survival", "niche": "Survival & Everyday Physics", "style": "inside-out", "voice": "am_puck"},
+    {"id": "agent_5_hist_cons", "niche": "Historical Cons & True Stories", "style": "tall-tale", "voice": "am_michael"},
+    {"id": "agent_5_mysteries", "niche": "Unsolved Mysteries & True Crime", "style": "tall-tale", "voice": "am_onyx"}
+  ]
+}
