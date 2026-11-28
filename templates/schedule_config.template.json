@@ -3,6 +3,8 @@
   "daily_generation_time_local": "09:00",
   "review_window_local": "11:00 - 18:00",
   "videos_per_channel_per_day": 3,
+  "default_post_mode": "draft",
+  "locked_styles": ["paper-atlas", "inside-out", "tall-tale"],
   "target_regions": ["USA (EST/PST)", "UK (GMT/BST)", "Europe (CET)"],
   "platforms": {
     "youtube_shorts": {
@@ -31,11 +33,107 @@
     }
   },
   "channels": [
-    {"id": "agent_1_ancient_eng", "niche": "Ancient Engineering & Lost History", "style": "paper-atlas", "voice": "bm_george"},
-    {"id": "agent_1_deep_space", "niche": "Deep Space & Science Mysteries", "style": "paper-atlas", "voice": "bm_george"},
-    {"id": "agent_4_ai_tech", "niche": "AI, Tech & How Machines Think", "style": "inside-out", "voice": "am_michael"},
-    {"id": "agent_4_survival", "niche": "Survival & Everyday Physics", "style": "inside-out", "voice": "am_puck"},
-    {"id": "agent_5_hist_cons", "niche": "Historical Cons & True Stories", "style": "tall-tale", "voice": "am_michael"},
-    {"id": "agent_5_mysteries", "niche": "Unsolved Mysteries & True Crime", "style": "tall-tale", "voice": "am_onyx"}
+    {
+      "id": "agent_1",
+      "folder": "agents/agent_1",
+      "channel_id": "channel_1",
+      "channel_name": "The Laik",
+      "handle": "@the_laik",
+      "source_agent_template": "agent_1",
+      "niche": "Ancient Engineering & Lost History",
+      "style": "paper-atlas",
+      "voice": "bm_george",
+      "platforms": {
+        "youtube": {"account": "The Laik", "handle": "@the_laik", "channel_id": "UCtX-7w0emwjfcMecHoISfAw"},
+        "instagram": {"account": "channel_1_placeholder", "handle": "@channel_1"},
+        "tiktok": {"account": "channel_1_placeholder", "handle": "@channel_1"},
+        "snapchat": {"account": "channel_1_placeholder", "handle": "@channel_1"}
+      }
+    },
+    {
+      "id": "agent_2",
+      "folder": "agents/agent_2",
+      "channel_id": "channel_2",
+      "channel_name": "Channel 2 (Placeholder)",
+      "handle": "@channel_2",
+      "source_agent_template": "agent_1",
+      "niche": "Deep Space & Science Mysteries",
+      "style": "paper-atlas",
+      "voice": "bm_george",
+      "platforms": {
+        "youtube": {"account": "channel_2_placeholder", "handle": "@channel_2"},
+        "instagram": {"account": "channel_2_placeholder", "handle": "@channel_2"},
+        "tiktok": {"account": "channel_2_placeholder", "handle": "@channel_2"},
+        "snapchat": {"account": "channel_2_placeholder", "handle": "@channel_2"}
+      }
+    },
+    {
+      "id": "agent_3",
+      "folder": "agents/agent_3",
+      "channel_id": "channel_3",
+      "channel_name": "Channel 3 (Placeholder)",
+      "handle": "@channel_3",
+      "source_agent_template": "agent_4",
+      "niche": "AI, Tech & How Machines Think",
+      "style": "inside-out",
+      "voice": "am_michael",
+      "platforms": {
+        "youtube": {"account": "channel_3_placeholder", "handle": "@channel_3"},
+        "instagram": {"account": "channel_3_placeholder", "handle": "@channel_3"},
+        "tiktok": {"account": "channel_3_placeholder", "handle": "@channel_3"},
+        "snapchat": {"account": "channel_3_placeholder", "handle": "@channel_3"}
+      }
+    },
+    {
+      "id": "agent_4",
+      "folder": "agents/agent_4",
+      "channel_id": "channel_4",
+      "channel_name": "Channel 4 (Placeholder)",
+      "handle": "@channel_4",
+      "source_agent_template": "agent_4",
+      "niche": "Survival & Everyday Physics",
+      "style": "inside-out",
+      "voice": "am_puck",
+      "platforms": {
+        "youtube": {"account": "channel_4_placeholder", "handle": "@channel_4"},
+        "instagram": {"account": "channel_4_placeholder", "handle": "@channel_4"},
+        "tiktok": {"account": "channel_4_placeholder", "handle": "@channel_4"},
+        "snapchat": {"account": "channel_4_placeholder", "handle": "@channel_4"}
+      }
+    },
+    {
+      "id": "agent_5",
+      "folder": "agents/agent_5",
+      "channel_id": "channel_5",
+      "channel_name": "Channel 5 (Placeholder)",
+      "handle": "@channel_5",
+      "source_agent_template": "agent_5",
+      "niche": "Historical Cons & True Stories",
+      "style": "tall-tale",
+      "voice": "am_michael",
+      "platforms": {
+        "youtube": {"account": "channel_5_placeholder", "handle": "@channel_5"},
+        "instagram": {"account": "channel_5_placeholder", "handle": "@channel_5"},
+        "tiktok": {"account": "channel_5_placeholder", "handle": "@channel_5"},
+        "snapchat": {"account": "channel_5_placeholder", "handle": "@channel_5"}
+      }
+    },
+    {
+      "id": "agent_6",
+      "folder": "agents/agent_6",
+      "channel_id": "channel_6",
+      "channel_name": "Channel 6 (Placeholder)",
+      "handle": "@channel_6",
+      "source_agent_template": "agent_5",
+      "niche": "Unsolved Mysteries & True Crime",
+      "style": "tall-tale",
+      "voice": "am_onyx",
+      "platforms": {
+        "youtube": {"account": "channel_6_placeholder", "handle": "@channel_6"},
+        "instagram": {"account": "channel_6_placeholder", "handle": "@channel_6"},
+        "tiktok": {"account": "channel_6_placeholder", "handle": "@channel_6"},
+        "snapchat": {"account": "channel_6_placeholder", "handle": "@channel_6"}
+      }
+    }
   ]
 }

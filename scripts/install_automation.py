@@ -21,16 +21,16 @@ def install(config_path: str, workspace: str, slug: str, display_name: str) -> s
     ws_abs = os.path.abspath(workspace)
     ws_uri = "file://" + urllib.parse.quote(ws_abs)
     pipeline_script = os.path.join(ws_abs, ".agents", "skills", "viral-shorts-factory", "scripts", "daily_pipeline.py")
+    social_script = os.path.join(ws_abs, ".agents", "skills", "viral-shorts-factory", "scripts", "social_manager.py")
     new_sh = os.path.join(ws_abs, ".agents", "skills", "faceless-shorts", "scripts", "new_video.sh")
 
     prompt = (
         f"Run today's Viral Shorts Factory batch in {ws_abs}: "
-        f"1) Run `python3 \"{pipeline_script}\" --workspace \"{ws_abs}\" --config \"{os.path.abspath(config_path)}\" --init-date $(date +%F)`. "
-        f"2) Read {os.path.abspath(config_path)} and today's manifest.json. "
-        f"3) Dispatch parallel subagents for every channel/slot using its configured style and voice, "
-        f"writing fresh niche scripts with seamless 0.05s end-to-start viral loop hooks, running voice.py, words.py, "
-        f"capture.mjs check, cues, mix.py, and capture.mjs sheet, inspecting every review/all.jpg, and rendering final MP4s + QA sheets. "
-        f"4) Present all videos and QA sheets for daily user review and wait for approval before any social posting."
+        f"1) Run `python3 \"{pipeline_script}\" --workspace \"{ws_abs}\" --config \"{os.path.abspath(config_path)}\" --init-date $(date +%F)` to initialize independent per-agent folders (`agents/agent_1` through `agents/agent_6`, 3 slots each = 18 videos). "
+        f"2) Read {os.path.abspath(config_path)} and today's `daily_queue/$(date +%F)/manifest.json`. "
+        f"3) Dispatch 6 parallel subagents (locked styles: Agent 1 & 2 = `paper-atlas`, Agent 3 & 4 = `inside-out`, Agent 5 & 6 = `tall-tale`), each writing fresh niche scripts with seamless 0.05s end-to-start viral loop hooks, running `voice.py`, `words.py`, `capture.mjs check`, `cues`, `mix.py`, and `capture.mjs sheet`, inspecting every `review/all.jpg`, and saving final MP4s + QA sheets into each agent's own `agents/agent_<N>/$(date +%F)/renders/` and `qa/` folders. "
+        f"4) Run `python3 \"{social_script}\" --workspace \"{ws_abs}\" prepare-batch --manifest \"{ws_abs}/daily_queue/$(date +%F)/manifest.json\"` to generate cover thumbnails, platform-tailored SEO captions/hashtags, and auto-post/stage all 18 videos in **draft mode** at the researched platform posting slots (YouTube, Instagram, TikTok, Snapchat) for one-click publishing. "
+        f"5) Present all 18 videos, thumbnails, captions, and QA sheets grouped by agent/channel."
     )
 
     sidecar = {
@@ -38,11 +38,12 @@ def install(config_path: str, workspace: str, slug: str, display_name: str) -> s
         "args": [cron, "agentapi", "new-conversation", "--", prompt],
         "restart_policy": "always",
         "display_name": display_name,
-        "description": f"Every day at {hh}:{mm} ({tz}), generates daily viral-loop shorts across configured channels for review.",
+        "description": f"Every day at {hh}:{mm} ({tz}), generates 18 viral-loop shorts across 6 independent agent folders (3 styles: paper-atlas, inside-out, tall-tale) with thumbnails, captions, and draft-mode posting.",
         "workspace_uris": [ws_uri],
         "agent_permissions": {
             "access_grants": [
                 f"command(python3 \"{pipeline_script}\")",
+                f"command(python3 \"{social_script}\")",
                 f"command(bash \"{new_sh}\")",
                 "command(node tools/capture.mjs)"
             ]

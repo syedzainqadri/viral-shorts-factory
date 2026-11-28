@@ -8,12 +8,15 @@ version: 1.0.0
 
 Build and automate a **multi-channel faceless shorts pipeline** where parallel subagents generate daily, algorithm-timed, seamlessly looping vertical videos (9:16, 1080×1920) with word-synced captions, sound effects, and visual QA verification before publishing.
 
-## 1. Customization First (`schedule_config.json`)
+## 1. Locked 3-Style × 6-Agent Architecture (`schedule_config.json`)
 
-Everything is driven by `schedule_config.json` (copy from `templates/schedule_config.template.json`). Users can customize **any** of the following:
-- **Styles per channel**: Defaults to the proven 3-style × 2-clone roster (`paper-atlas`, `inside-out`, `tall-tale`), or swap in `deep-dive`, `stick-story`, `night-file`, or any custom `faceless-shorts` style.
-- **Niches & voices**: Edit `channels[]` (`id`, `niche`, `style`, `voice`).
-- **Cadence & timezone**: Edit `timezone` (IANA, e.g. `Asia/Karachi`, `America/New_York`, `Europe/London`), `daily_generation_time_local`, `videos_per_channel_per_day`, and `platforms` posting windows.
+Everything is driven by `schedule_config.json` (copy from `templates/schedule_config.template.json`):
+- **Locked Styles (3 styles duplicated across 6 agents)**:
+  - **Agents 1 & 2**: `paper-atlas` (Agent 1 style — Ancient Engineering / Deep Space)
+  - **Agents 3 & 4**: `inside-out` (Agent 4 style — AI & Tech / Survival Physics)
+  - **Agents 5 & 6**: `tall-tale` (Agent 5 style — Historical Cons / Unsolved Mysteries)
+- **Independent Per-Agent Folders**: Each agent saves its own daily slots, renders, thumbnails, QA sheets, and SEO metadata under `agents/agent_<N>/YYYY-MM-DD/` (`renders/`, `thumbnails/`, `qa/`, `metadata/`), plus `agents/agent_<N>/channel.json` mapping it 1-to-1 to `channel_<N>` across YouTube, Instagram, TikTok, and Snapchat.
+- **Cadence & Draft-Mode Posting**: `videos_per_channel_per_day: 3` (18 videos/day total), `default_post_mode: "draft"`, with researched `platforms` posting windows in `Asia/Karachi` (or any configured IANA timezone).
 
 ## 2. Seamless Viral Loop Hook Standard
 
