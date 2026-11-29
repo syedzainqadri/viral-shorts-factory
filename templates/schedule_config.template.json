@@ -37,14 +37,14 @@
       "id": "agent_1",
       "folder": "agents/agent_1",
       "channel_id": "channel_1",
-      "channel_name": "The Laik",
-      "handle": "@the_laik",
+      "channel_name": "Channel 1 (Placeholder)",
+      "handle": "@channel_1",
       "source_agent_template": "agent_1",
       "niche": "Ancient Engineering & Lost History",
       "style": "paper-atlas",
       "voice": "bm_george",
       "platforms": {
-        "youtube": {"account": "The Laik", "handle": "@the_laik", "channel_id": "UCtX-7w0emwjfcMecHoISfAw"},
+        "youtube": {"account": "channel_1_placeholder", "handle": "@channel_1", "channel_id": "UCxxxxxxxxxxxxxxxxxxxxxx"},
         "instagram": {"account": "channel_1_placeholder", "handle": "@channel_1"},
         "tiktok": {"account": "channel_1_placeholder", "handle": "@channel_1"},
         "snapchat": {"account": "channel_1_placeholder", "handle": "@channel_1"}

@@ -79,20 +79,18 @@ Designed for **international English-speaking traffic** across US (EST/PST), UK 
 
 ### 1. Prerequisites
 - **Node.js 22+**, **Python 3.10+**, **ffmpeg / ffprobe**, **Google Chrome**
-- The `faceless-shorts` skill/engine installed in `.agents/skills/faceless-shorts`
 - An AI coding agent that supports skills & subagents (e.g., **Antigravity**, **Claude Code**)
 
-### 2. Install the Skill
-Clone this repository into your workspace's `.agents/skills/` directory:
+### 2. Install as a Skill (or Standalone Starter Workspace)
+Clone this repository into your workspace's `.agents/skills/` directory (or clone it directly as your starter workspace) and run `setup.sh`:
 ```bash
-git clone https://github.com/<your-username>/viral-shorts-factory.git .agents/skills/viral-shorts-factory
+git clone https://github.com/syedzainqadri/viral-shorts-factory.git .agents/skills/viral-shorts-factory
+bash .agents/skills/viral-shorts-factory/setup.sh
 ```
+`setup.sh` automatically links the bundled `faceless-shorts` rendering engine (`engine/faceless-shorts/`), creates `schedule_config.json` from the template, and installs the local TTS/Whisper/Chrome capture dependencies.
 
 ### 3. Configure Your Channels, Styles & Timezone
-Copy the template config and customize your niches, styles, voices, and `timezone`:
-```bash
-cp .agents/skills/viral-shorts-factory/templates/schedule_config.template.json schedule_config.json
-```
+Edit `schedule_config.json` in your workspace to customize your niches, styles, voices, and `timezone`.
 
 ### 4. Register the Daily Automation (Antigravity Automations Tab)
 ```bash
@@ -104,13 +102,19 @@ python3 .agents/skills/viral-shorts-factory/scripts/install_automation.py \
 ```
 Open the **Automations** tab in Antigravity and enable **Daily Viral Shorts Batch**.
 
-### 5. Manual Batch Initialization
+### 5. Manual Batch Initialization & Optional Direct YouTube Upload
 To initialize a daily queue manually for any date:
 ```bash
 python3 .agents/skills/viral-shorts-factory/scripts/daily_pipeline.py \
   --workspace "$PWD" \
   --config schedule_config.json \
   --init-date 2026-11-28
+```
+To enable optional direct YouTube Data API v3 uploads (`scripts/youtube_direct.py`):
+```bash
+pip install -r .agents/skills/viral-shorts-factory/requirements.txt
+# Place your Google Cloud Desktop OAuth client_secret.json in ~/.viral_shorts_sessions/client_secret.json
+python3 .agents/skills/viral-shorts-factory/scripts/youtube_direct.py auth --channel channel_1
 ```
 
 ---
@@ -121,10 +125,19 @@ python3 .agents/skills/viral-shorts-factory/scripts/daily_pipeline.py \
 viral-shorts-factory/
 ├── SKILL.md                               # Agent skill instructions (loop rules, subagent QA, automation)
 ├── README.md                              # Documentation & quickstart
+├── setup.sh                               # One-command bootstrap for engine, config & dependencies
+├── requirements.txt                       # Optional YouTube API & Playwright publishing dependencies
 ├── LICENSE                                # MIT License
+├── engine/
+│   └── faceless-shorts/                   # Bundled 2D/3D rendering engine, TTS, Whisper sync & 6 style packs
 ├── scripts/
 │   ├── daily_pipeline.py                  # Portable daily queue & manifest initializer
-│   └── install_automation.py              # Registers CRON_TZ schedule in Antigravity Automations tab
+│   ├── install_automation.py              # Registers CRON_TZ schedule in Antigravity Automations tab
+│   ├── seo_engine.py                      # Platform-specific SEO titles, descriptions & hashtags
+│   ├── social_connectors.py               # Browser-based social publishing connectors
+│   ├── social_manager.py                  # Multi-platform draft/publish orchestrator
+│   ├── youtube_direct.py                  # Direct YouTube Data API v3 uploader (OAuth2)
+│   └── analytics_tracker.py               # Post-publish performance & pattern tracker
 └── templates/
     └── schedule_config.template.json      # Customizable niches, styles, voices & posting slots
 ```

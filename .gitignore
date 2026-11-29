@@ -1,0 +1,18 @@
+# Secrets, OAuth credentials & session tokens
+.env
+.env.*
+*client_secret*.json
+*token*.json
+.viral_shorts_sessions/
+
+# Python / Node / OS artifacts
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+
+# Local workspace outputs
+schedule_config.json
+agents/
+renders/
+daily_queue/

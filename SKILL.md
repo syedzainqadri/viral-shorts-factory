@@ -8,6 +8,8 @@ version: 1.0.0
 
 Build and automate a **multi-channel faceless shorts pipeline** where parallel subagents generate daily, algorithm-timed, seamlessly looping vertical videos (9:16, 1080×1920) with word-synced captions, sound effects, and visual QA verification before publishing.
 
+> **First-time setup:** If `.agents/skills/faceless-shorts` or `schedule_config.json` is not yet present in the workspace, run `bash setup.sh` from this skill's directory to link the bundled `engine/faceless-shorts` engine and initialize `schedule_config.json`.
+
 ## 1. Locked 3-Style × 6-Agent Architecture (`schedule_config.json`)
 
 Everything is driven by `schedule_config.json` (copy from `templates/schedule_config.template.json`):
