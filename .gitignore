@@ -1,6 +1,7 @@
 # Secrets, OAuth credentials & session tokens
 .env
 .env.*
+!.env.example
 *client_secret*.json
 *token*.json
 .viral_shorts_sessions/

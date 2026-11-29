@@ -29,23 +29,77 @@ SESSION_DIR.mkdir(parents=True, exist_ok=True)
 DEFAULT_CLIENT_SECRET = SESSION_DIR / "client_secret.json"
 
 
+def _load_dotenv() -> None:
+    """Load key=value pairs from .env in CWD or ancestors without overwriting os.environ."""
+    for base in [Path.cwd(), *Path.cwd().parents]:
+        env_file = base / ".env"
+        if env_file.is_file():
+            for raw in env_file.read_text(encoding="utf-8").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, val = line.split("=", 1)
+                key = key.strip()
+                val = val.strip().strip('"').strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = val
+            break
+
+
+def _creds_from_env(channel_slug: str) -> Optional[Credentials]:
+    """Build OAuth Credentials from .env / environment variables if present."""
+    slug_key = channel_slug.upper()
+    token_json = os.environ.get(f"YT_{slug_key}_TOKEN_JSON")
+    if token_json:
+        return Credentials.from_authorized_user_info(json.loads(token_json), SCOPES)
+
+    refresh_token = os.environ.get(f"YT_{slug_key}_REFRESH_TOKEN")
+    client_id = os.environ.get("GOOGLE_CLIENT_ID")
+    client_secret = os.environ.get("GOOGLE_CLIENT_SECRET")
+    if refresh_token and client_id and client_secret:
+        return Credentials(
+            token=os.environ.get(f"YT_{slug_key}_ACCESS_TOKEN") or None,
+            refresh_token=refresh_token,
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=client_id,
+            client_secret=client_secret,
+            scopes=SCOPES,
+        )
+    return None
+
+
 def get_youtube_service(channel_slug: str, client_secret: Path = DEFAULT_CLIENT_SECRET):
+    _load_dotenv()
     token_path = SESSION_DIR / f"yt_{channel_slug}_token.json"
     creds: Optional[Credentials] = None
 
     if token_path.exists():
         creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
+    else:
+        creds = _creds_from_env(channel_slug)
 
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
+        elif creds and creds.refresh_token and not creds.token:
+            creds.refresh(Request())
         else:
-            if not client_secret.exists():
-                raise FileNotFoundError(
-                    f"Missing OAuth client_secret.json at {client_secret}. "
-                    "Download Desktop App OAuth credentials from Google Cloud Console."
+            env_cid = os.environ.get("GOOGLE_CLIENT_ID")
+            env_csec = os.environ.get("GOOGLE_CLIENT_SECRET")
+            if client_secret.exists():
+                flow = InstalledAppFlow.from_client_secrets_file(str(client_secret), SCOPES)
+            elif env_cid and env_csec:
+                flow = InstalledAppFlow.from_client_config(
+                    {"installed": {"client_id": env_cid, "client_secret": env_csec,
+                                   "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+                                   "token_uri": "https://oauth2.googleapis.com/token",
+                                   "redirect_uris": ["http://localhost"]}},
+                    SCOPES,
                 )
-            flow = InstalledAppFlow.from_client_secrets_file(str(client_secret), SCOPES)
+            else:
+                raise FileNotFoundError(
+                    f"Missing OAuth client_secret.json at {client_secret} and GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET in .env."
+                )
             creds = flow.run_local_server(port=0, prompt="consent select_account")
         token_path.write_text(creds.to_json(), encoding="utf-8")
 
