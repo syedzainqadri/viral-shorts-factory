@@ -4,14 +4,21 @@
   "review_window_local": "11:00 - 18:00",
   "videos_per_channel_per_day": 3,
   "default_post_mode": "draft",
+  "script_rules": {
+    "target_duration_sec": [28, 36],
+    "target_words": [70, 90],
+    "require_youtube_api_dedup": true,
+    "require_seamless_loop": true,
+    "require_comment_cta": true
+  },
   "locked_styles": ["paper-atlas", "inside-out", "tall-tale"],
   "target_regions": ["USA (EST/PST)", "UK (GMT/BST)", "Europe (CET)"],
   "platforms": {
     "youtube_shorts": {
-      "rationale": "1-3h initial test-pool velocity; index 1-2h ahead of US+UK/EU overlap peaks.",
-      "slots_local": ["20:30", "00:30", "04:30"],
-      "slots_est": ["10:30", "14:30", "18:30"],
-      "slots_gmt": ["15:30", "19:30", "23:30"]
+      "rationale": "Data-backed from 58 mature Shorts: 13:30 PKT (pre-US-morning index), 18:00 PKT (US morning scroll), and 03:30 PKT (US evening commute). Avoids 16:00 PKT crowd-out.",
+      "slots_local": ["13:30", "18:00", "03:30"],
+      "slots_est": ["03:30", "08:00", "17:30"],
+      "slots_gmt": ["08:30", "13:00", "22:30"]
     },
     "tiktok": {
       "rationale": "60-min seed batch testing; schedule 1-2h ahead of UK/EU lunch, Golden Bridge, and US evening.",

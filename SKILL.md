@@ -20,12 +20,20 @@ Everything is driven by `schedule_config.json` (copy from `templates/schedule_co
 - **Independent Per-Agent Folders**: Each agent saves its own daily slots, renders, thumbnails, QA sheets, and SEO metadata under `agents/agent_<N>/YYYY-MM-DD/` (`renders/`, `thumbnails/`, `qa/`, `metadata/`), plus `agents/agent_<N>/channel.json` mapping it 1-to-1 to `channel_<N>` across YouTube, Instagram, TikTok, and Snapchat.
 - **Cadence & Draft-Mode Posting**: `videos_per_channel_per_day: 3` (18 videos/day total), `default_post_mode: "draft"`, with researched `platforms` posting windows in `Asia/Karachi` (or any configured IANA timezone).
 
-## 2. Seamless Viral Loop Hook Standard
+## 2. Seamless Viral Loop & Monetization Script Standard
 
-Every generated `script.json` **must** use a seamless end-to-start loop:
-1. Set `"lead": 0.05` and `"outro": 0.05` (no dead silence at the loop boundary).
-2. Write the **final line** so it ends mid-clause or mid-setup and flows **grammatically and rhythmically** straight into the **first line** (e.g., *"...which is how"* → *"one man in a dark suit hijacked a 727..."*).
-3. Keep spoken scripts ~95–110 words (~32–46 s), split into 1.5–3.5 s visual cuts with `*` highlighted caption keywords.
+Every generated `script.json` **must** follow these rules:
+1. **Pre-Script YouTube API Deduplication Gate (Required for Any Connected Channel):** Before writing any new script for any channel configured in `schedule_config.json` (resolve the YouTube channel slug dynamically from `platforms.youtube.channel_slug` or slugified `platforms.youtube.account` / `channel_name`, or discover all connected channels via `list-connected`), query the YouTube Data API v3 to check all existing public and private uploads on that channel:
+   ```bash
+   python3 "viral-shorts-factory/scripts/youtube_direct.py" list-connected
+   python3 "viral-shorts-factory/scripts/youtube_direct.py" list-videos --channel "<channel_name_or_slug>"
+   python3 "viral-shorts-factory/scripts/youtube_direct.py" check-duplicate --channel "<channel_name_or_slug>" --topic "<proposed_topic>"
+   ```
+   Never write or render a topic that overlaps with an existing upload (`EXIT=1`). This same sequence applies identically to every connected channel.
+2. **Target Length (28–36s):** Keep spoken scripts **70–90 words (~28–36s)** so completion rates stay high (avoid 43–50s scripts).
+3. **1.5-Second Shock Hook:** Open frame 1 mid-action or with a bold contradiction/visual curiosity gap—no slow intros.
+4. **Seamless End-to-Start Loop (`"lead": 0.05`, `"outro": 0.05`):** Write the final line so it flows grammatically and rhythmically straight back into the first line (target **95–105%+ AVP**).
+5. **Comment-Bait CTA (Final 2–3s):** End with a quick debate/either-or question to drive comments, and pin a question comment immediately upon publishing. Split into 1.5–3.5s visual cuts with `*` highlighted caption keywords.
 
 ## 3. Subagent Spawning & Visual QA Gate
 
